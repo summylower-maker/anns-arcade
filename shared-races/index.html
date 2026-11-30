@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>弗林斯 × 达·科斯塔：同场竞技与队友场次全记录</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      * { box-sizing: border-box; }
+      :root {
+        color-scheme: light dark;
+        --bg: #f5f4f0;
+        --surface: #ffffff;
+        --surface-2: #eceae3;
+        --ink: #191c1f;
+        --ink-2: #4c5257;
+        --ink-3: #7d838a;
+        --line: #ddd9cf;
+        --accent: #c03428;
+        --accent-soft: #fbeae8;
+        --frijns: #17619e;
+        --frijns-soft: #e3eef7;
+        --dacosta: #b35f10;
+        --dacosta-soft: #f9ecdc;
+        --gold: #9a7414;
+        --gold-soft: #f7efce;
+        --win-bg: #eef3e8;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121417;
+          --surface: #1a1d21;
+          --surface-2: #23262b;
+          --ink: #eceff1;
+          --ink-2: #b6bcc2;
+          --ink-3: #868d94;
+          --line: #31353b;
+          --accent: #e2604f;
+          --accent-soft: #3a2320;
+          --frijns: #6db1e3;
+          --frijns-soft: #1d2f3f;
+          --dacosta: #eda254;
+          --dacosta-soft: #3a2b17;
+          --gold: #d9b84a;
+          --gold-soft: #38320f;
+          --win-bg: #232b1e;
+        }
+      }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Barlow", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 18px 72px; }
+
+      /* ---------- header ---------- */
+      header.hero { padding: 40px 0 8px; }
+      .hero .kicker {
+        font-family: "Barlow Condensed", sans-serif;
+        letter-spacing: .22em; text-transform: uppercase;
+        font-size: 13px; font-weight: 600; color: var(--accent);
+      }
+      h1 {
+        margin: 8px 0 6px;
+        font-size: clamp(30px, 5.4vw, 46px);
+        line-height: 1.12; font-weight: 700; letter-spacing: -.01em;
+      }
+      h1 .vs { color: var(--ink-3); font-weight: 500; }
+      .hero p.lede { margin: 0; max-width: 46em; color: var(--ink-2); font-size: 16.5px; }
+      .hero p.lede strong { color: var(--ink); }
+
+      .drivers {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 26px 0 4px;
+      }
+      .driver {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+        padding: 14px 16px 12px;
+      }
+      .driver .tag {
+        font-family: "Barlow Condensed", sans-serif; font-size: 12px; font-weight: 700;
+        letter-spacing: .18em; text-transform: uppercase;
+      }
+      .driver.f .tag { color: var(--frijns); }
+      .driver.d .tag { color: var(--dacosta); }
+      .driver .name { font-size: 21px; font-weight: 700; margin: 2px 0 2px; }
+      .driver .name .en { font-family: "Barlow Condensed", sans-serif; font-weight: 600; color: var(--ink-2); font-size: 17px; letter-spacing: .02em; }
+      .driver p { margin: 0; font-size: 13.5px; color: var(--ink-2); }
+
+      .statstrip {
+        display: flex; flex-wrap: wrap; gap: 0; margin: 22px 0 0;
+        border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line);
+      }
+      .stat { padding: 12px 22px 12px 0; margin-right: 22px; }
+      .stat .num { font-family: "Barlow Condensed", sans-serif; font-size: 34px; font-weight: 700; line-height: 1; }
+      .stat .num em { font-style: normal; color: var(--accent); }
+      .stat .lbl { font-size: 12.5px; color: var(--ink-2); margin-top: 3px; }
+
+      /* ---------- filters ---------- */
+      .filters {
+        position: sticky; top: 0; z-index: 20;
+        background: color-mix(in srgb, var(--bg) 92%, transparent);
+        backdrop-filter: blur(8px);
+        margin: 26px -18px 0; padding: 12px 18px 10px;
+        border-bottom: 1px solid var(--line);
+      }
+      .filters .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      .filters .row + .row { margin-top: 8px; }
+      .seg { display: inline-flex; background: var(--surface-2); border-radius: 999px; padding: 3px; }
+      .seg button {
+        border: 0; background: transparent; color: var(--ink-2); cursor: pointer;
+        font: inherit; font-size: 14px; font-weight: 600; padding: 5px 16px; border-radius: 999px; min-height: 36px;
+      }
+      .seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,.18); }
+      .chip {
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+        font: inherit; font-size: 13.5px; font-weight: 500; padding: 5px 13px; border-radius: 999px; cursor: pointer; min-height: 36px;
+      }
+      .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+      .chip.toggle[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: #fff; }
+      .fcount { margin-left: auto; font-size: 13.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+
+      /* ---------- sections ---------- */
+      section.series { margin-top: 44px; }
+      .series-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; border-bottom: 2px solid var(--ink); padding-bottom: 8px; }
+      .series-head h2 { margin: 0; font-size: 25px; font-weight: 700; }
+      .series-head .en { font-family: "Barlow Condensed", sans-serif; color: var(--ink-3); font-weight: 600; letter-spacing: .06em; font-size: 16px; text-transform: uppercase; }
+      .series-head .cnt { margin-left: auto; font-size: 13.5px; color: var(--ink-2); }
+      .series-intro { color: var(--ink-2); font-size: 14.5px; margin: 10px 0 0; max-width: 52em; }
+
+      .group { margin-top: 26px; }
+      .group-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+      .group-head h3 { margin: 0; font-size: 18.5px; font-weight: 700; }
+      .badge {
+        font-size: 11.5px; font-weight: 700; letter-spacing: .04em; padding: 2px 9px; border-radius: 999px; white-space: nowrap;
+      }
+      .badge.tm { background: var(--accent-soft); color: var(--accent); }
+      .badge.h2h { background: var(--surface-2); color: var(--ink-2); }
+      .group-head .gcount { margin-left: auto; font-size: 13px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+      .teams { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 7px 0 0; font-size: 13.5px; color: var(--ink-2); }
+      .teams b { font-weight: 600; }
+      .teams .tf { color: var(--frijns); }
+      .teams .td { color: var(--dacosta); }
+      .gnote { font-size: 13px; color: var(--ink-3); margin: 5px 0 0; }
+
+      table.races { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14.5px; }
+      table.races th, table.races td { text-align: left; padding: 7px 10px; vertical-align: top; }
+      table.races thead th {
+        font-size: 12px; letter-spacing: .05em; color: var(--ink-3); font-weight: 600;
+        border-bottom: 1px solid var(--line); white-space: nowrap;
+      }
+      table.races thead th.tf { color: var(--frijns); }
+      table.races thead th.td { color: var(--dacosta); }
+      table.races tbody tr { border-bottom: 1px solid var(--line); }
+      table.races tbody tr:last-child { border-bottom: 0; }
+      td.date { white-space: nowrap; color: var(--ink-2); font-variant-numeric: tabular-nums; font-size: 13.5px; }
+      td.ev .circ { display: block; font-size: 12.5px; color: var(--ink-3); }
+      td.pos { white-space: nowrap; font-variant-numeric: tabular-nums; }
+      td.pos .pnum { font-family: "Barlow Condensed", sans-serif; font-size: 19px; font-weight: 700; }
+      td.pos.win .pnum { color: var(--accent); }
+      td.pos .plbl { font-size: 12px; color: var(--ink-3); margin-left: 2px; }
+      td.pos.bad { color: var(--ink-3); }
+      tr.shared-podium td { background: var(--gold-soft); }
+      tr.dns td { opacity: .62; }
+      .podmark {
+        display: inline-block; font-size: 11px; font-weight: 700; color: var(--gold);
+        border: 1px solid var(--gold); border-radius: 999px; padding: 0 7px; margin-left: 8px; vertical-align: 2px; white-space: nowrap;
+      }
+      .rnote { display: block; font-size: 12.5px; color: var(--ink-3); }
+      .empty-note { display: none; padding: 30px 0 6px; color: var(--ink-2); font-size: 15px; }
+      .empty-note.show { display: block; }
+
+      /* ---------- notes & sources ---------- */
+      section.plain { margin-top: 52px; }
+      section.plain h2 { font-size: 22px; margin: 0 0 6px; padding-bottom: 8px; border-bottom: 2px solid var(--ink); }
+      section.plain h3 { font-size: 16.5px; margin: 22px 0 4px; }
+      section.plain p, section.plain li { font-size: 14.5px; color: var(--ink-2); }
+      section.plain ul { margin: 6px 0 0; padding-left: 1.25em; }
+      section.plain li { margin: 4px 0; }
+      section.plain strong { color: var(--ink); }
+      .srcs { columns: 2; column-gap: 34px; }
+      .srcs li { break-inside: avoid; }
+      a { color: var(--frijns); text-underline-offset: 2px; }
+      footer { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 14px; font-size: 13px; color: var(--ink-3); }
+
+      @media (max-width: 640px) {
+        .wrap { padding: 0 13px 60px; }
+        .filters { margin-left: -13px; margin-right: -13px; padding-left: 13px; padding-right: 13px; }
+        .drivers { grid-template-columns: 1fr; }
+        .stat { padding-right: 14px; margin-right: 14px; }
+        .stat .num { font-size: 28px; }
+        table.races { font-size: 13.5px; }
+        table.races th, table.races td { padding: 6px 6px; }
+        td.date { font-size: 12.5px; }
+        td.pos .pnum { font-size: 17px; }
+        .srcs { columns: 1; }
+        .fcount { margin-left: 0; width: 100%; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="hero">
+        <div class="kicker">Robin Frijns × António Félix da Costa</div>
+        <h1>弗林斯 <span class="vs">×</span> 达·科斯塔<br />同场竞技与队友场次全记录</h1>
+        <p class="lede">从 2012 年雷诺方程式 3.5 的少年对手，到 2016–17 赛季在安德莱蒂做队友，再到 Formula E、WEC、勒芒和代托纳的十多年交手——下面是两人<strong>同场发车</strong>的每一场比赛：做队友的单独列出，其余都是对手场次。统计截至 2026 年 11 月 27 日。</p>
+
+        <div class="drivers">
+          <div class="driver f">
+            <div class="tag">Robin Frijns · NED</div>
+            <div class="name">罗宾·弗林斯 <span class="en">#27 / #4 / #20</span></div>
+            <p>2012 年雷诺方程式 3.5 总冠军；Formula E 效力过安德莱蒂、Envision、ABT CUPRA；耐力赛先后代表 WRT（LMP2）与 BMW M Team WRT（Hypercar）。</p>
+          </div>
+          <div class="driver d">
+            <div class="tag">António Félix da Costa · POR</div>
+            <div class="name">安东尼奥·费利克斯·达·科斯塔 <span class="en">#28 / #13</span></div>
+            <p>2019–20 赛季 Formula E 总冠军（DS Techeetah）；Formula E 效力过 Aguri、安德莱蒂、BMW、DS Techeetah、保时捷；耐力赛代表过 Jota、Alpine 与 AF Corse。</p>
+          </div>
+        </div>
+
+        <div class="statstrip" aria-label="总览">
+          <div class="stat"><div class="num">161</div><div class="lbl">同场发车（已核实）</div></div>
+          <div class="stat"><div class="num">13</div><div class="lbl">队友场次</div></div>
+          <div class="stat"><div class="num">116</div><div class="lbl">其中 Formula E</div></div>
+          <div class="stat"><div class="num">2012<em>–</em>2026</div><div class="lbl">交手跨度</div></div>
+          <div class="stat"><div class="num">+2</div><div class="lbl">一人报名但未发车（单列）</div></div>
+        </div>
+      </header>
+
+      <div class="filters" role="group" aria-label="筛选">
+        <div class="row">
+          <div class="seg" id="catSeg">
+            <button type="button" data-cat="all" aria-pressed="true">全部</button>
+            <button type="button" data-cat="tm" aria-pressed="false">做队友</button>
+            <button type="button" data-cat="h2h" aria-pressed="false">做对手</button>
+          </div>
+          <button type="button" class="chip toggle" id="podiumToggle" aria-pressed="false">只看同登领奖台</button>
+          <span class="fcount" id="fcount"></span>
+        </div>
+        <div class="row" id="seriesChips"></div>
+      </div>
+
+      <main id="list"></main>
+      <p class="empty-note" id="emptyNote">这个筛选下没有场次，换个组合试试。</p>
+
+      <section class="plain" id="exclusions">
+        <h2>查过、但没有同场的</h2>
+        <p>以下系列和赛季都逐一核对过，两人没有在同一场比赛里发车，所以不在上面的名单里：</p>
+        <ul>
+          <li><strong>Formula E 2017–18 赛季</strong>：弗林斯那个赛季没有跑 Formula E。</li>
+          <li><strong>Formula E 2025–26 赛季</strong>：弗林斯在 2024–25 赛季后离开 Formula E，达·科斯塔转投捷豹。</li>
+          <li><strong>DTM</strong>：达·科斯塔跑 2014–2016，弗林斯跑 2018–2020，刚好错开。</li>
+          <li><strong>GP3</strong>：只有达·科斯塔跑过；<strong>GP2</strong>：弗林斯只跑 2013，达·科斯塔只跑 2011 年 GP2 总决赛。</li>
+          <li><strong>Stock Car Brasil 2018</strong>：弗林斯跑第 1 站 Interlagos（3 月 10 日），达·科斯塔跑第 6 站 Goiânia（8 月 5 日），不同站。</li>
+          <li><strong>ADAC GT Masters 2016</strong>：达·科斯塔跑第 4 站红牛环，弗林斯跑第 3 站 Lausitzring，不同站。</li>
+          <li><strong>澳门大奖赛</strong>：弗林斯从未参赛。</li>
+          <li><strong>WEC 2018–19、2019–20、2024、2025 赛季</strong>：每个赛季只有一人是 WEC 正式参赛车手（2025 年勒芒单列在上面，因为那站达·科斯塔不是以 WEC 身份参赛）。</li>
+        </ul>
+      </section>
+
+      <section class="plain" id="caveats">
+        <h2>口径与还没完全核实的地方</h2>
+        <ul>
+          <li><strong>名次口径</strong>：Formula E 是全场名次（单一组别）；WEC 写的是<strong>组别名次</strong>，勒芒站另注全场名次；IMSA、勒芒独立站同时给全场与组别；Blancpain 冲刺杯是全场名次。Ret = 退赛，DSQ = 发车后被取消成绩，DNS = 报名但未发车。</li>
+          <li><strong>两场 DNS 不计入 161 场</strong>：2020 年 8 月 9 日柏林第 4 场（弗林斯未发车）和 2024 年 12 月 7 日圣保罗站（弗林斯未发车），在表中单列并标灰。</li>
+          <li><strong>从没有同车队友</strong>：13 场队友场次里，两人始终是同队不同车——Formula E 是不同赛车，2018 年代托纳是同一支 JOTA 旗下的 #37 与 #78 两台车。</li>
+          <li><strong>Blancpain 2017 的日期</strong>：每个分站的排位赛（QR）与正赛（MR）在表中都记在分站日期当天；赛季日历与 Brands Hatch 排位赛成绩单都把 QR 记在 5 月 7 日。若某站 QR 实际在前一天周六举行，该场日期会差一天——分站与名次本身没有疑问。</li>
+          <li><strong>2025 年代托纳达·科斯塔的全场名次</strong>：#43 赛车在组别成绩里记为 LMP2 第 10、未完赛（430 圈），来源没有给全场名次，表中不写全场名次。</li>
+          <li><strong>2017 年 Blancpain 匈格罗宁站</strong>：达·科斯塔出现在临时报名名单上（#99，与 Eng 搭档），但他的成绩记录里没有这一站，按未参赛处理；若日后能证明他发了车，总数要加 2 场。</li>
+          <li><strong>冷门单站赛事</strong>（VLN、24H Series、国际 GT 公开赛、澳门 GT 世界杯、巴瑟斯特）：按两人的生涯汇总核对过，没有发现其他同场；但这类核对是汇总层面而非逐场，一场极冷门的客串同场不能 100% 排除。</li>
+          <li><strong>WEC 2026 赛季</strong>：达·科斯塔为 Alpine 跑了 8 站中的 5 站（伊莫拉、斯帕、勒芒、圣保罗、COTA），富士、巴塞罗那、蒙扎他没跑，所以那几站不算同场。</li>
+        </ul>
+      </section>
+
+      <section class="plain" id="sources">
+        <h2>来源</h2>
+        <p>每位车手的逐场名次与车队主要来自两人的维基百科词条（2026 年 11 月 27 日查阅），各系列赛季日历与专项成绩站如下：</p>
+        <ul class="srcs">
+          <li><a href="https://en.wikipedia.org/wiki/Robin_Frijns" target="_blank" rel="noopener">Robin Frijns — Wikipedia</a></li>
+          <li><a href="https://en.wikipedia.org/wiki/Ant%C3%B3nio_F%C3%A9lix_da_Costa" target="_blank" rel="noopener">António Félix da Costa — Wikipedia</a></li>
+          <li><a href="https://en.wikipedia.org/wiki/2016-17_Formula_E_Championship" target="_blank" rel="noopener">2016–17 Formula E 赛季（队友赛季车队信息）</a></li>
+          <li><a href="https://en.wikipedia.org/wiki/2015%E2%80%9316_Formula_E_season" target="_blank" rel="noopener">2015–16 Formula E 赛季日历</a></li>
+          <li><a href="https://en.wikipedia.org/wiki/2018%E2%80%9319_Formula_E_season" target="_blank" rel="noopener">2018–19 Formula E 赛季日历</a></li>
+          <li><a href="https://en.wikipedia.org/wiki/2019%E2%80%9320_Formula_E_season" target="_blank" rel="noopener">2019–20 Formula E 赛季日历</a></li>
+          <li><a href="https://en.wikipedia.org/wiki/2021%E2%80%9322_Formula_E_Championship" target="_blank" rel="noopener">2021–22 Formula E 赛季日历</a></li>
+          <li><a href="https://en.wikipedia.org/wiki/2023-24_Formula_E_World_Championship" target="_blank" rel="noopener">2023–24 Formula E 赛季日历</a></li>
+          <li><a href="https://en.wikipedia.org/wiki/2012_Formula_Renault_3.5_Series_season" target="_blank" rel="noopener">2012 雷诺方程式 3.5 赛季</a></li>
+          <li><a href="https://en.wikipedia.org/wiki/2021_FIA_World_Endurance_Championship" target="_blank" rel="noopener">2021 WEC 赛季日历</a></li>
+          <li><a href="https://en.wikipedia.org/wiki/2022_FIA_World_Endurance_Championship" target="_blank" rel="noopener">2022 WEC 赛季日历</a></li>
+          <li><a href="https://en.wikipedia.org/wiki/2023_FIA_World_Endurance_Championship" target="_blank" rel="noopener">2023 WEC 赛季日历</a></li>
+          <li><a href="https://en.wikipedia.org/wiki/2026_FIA_World_Endurance_Championship" target="_blank" rel="noopener">2026 WEC 赛季日历</a></li>
+          <li><a href="https://www.racingsportscars.com/results/Daytona-2018-01-28.html" target="_blank" rel="noopener">2018 代托纳 24 小时成绩 — Racing Sports Cars</a></li>
+          <li><a href="https://en.wikipedia.org/wiki/2025_24_Hours_of_Daytona" target="_blank" rel="noopener">2025 代托纳 24 小时</a></li>
+          <li><a href="https://en.wikipedia.org/wiki/2026_24_hours_of_Daytona" target="_blank" rel="noopener">2026 代托纳 24 小时</a></li>
+          <li><a href="https://www.racingsportscars.com/results/Le_Mans-2025-06-15.html" target="_blank" rel="noopener">2025 勒芒 24 小时成绩 — Racing Sports Cars</a></li>
+          <li><a href="https://www.crash.net/le-mans/news/1098853/1/2026-24-hours-le-mans-full-results-all-classes" target="_blank" rel="noopener">2026 勒芒 24 小时全成绩 — Crash.net</a></li>
+          <li><a href="https://en.wikipedia.org/wiki/2017_Blancpain_GT_Series_Sprint_Cup" target="_blank" rel="noopener">2017 Blancpain GT 冲刺杯</a></li>
+          <li><a href="https://www.speedsport-magazine.com/motorsport/blancpain-gt-series-sprint-cup/2017/results" target="_blank" rel="noopener">Blancpain 冲刺杯 2017 成绩 — Speedsport</a></li>
+          <li><a href="https://www.speedsport-magazine.com/motorsport/24h-nuerburgring-nordschleife/2017" target="_blank" rel="noopener">2017 纽博格林 24 小时 — Speedsport</a></li>
+        </ul>
+      </section>
+
+      <footer>数据为 2026 年 11 月 27 日的核查快照；2020–21、2022–23、2024–25 三个 Formula E 赛季的日历另据 FIA Formula E、Autosport 与 McLaren 的赛季日历文章核对。</footer>
+    </div>
+
+    <script>
+      // 名次写法: "6" 名次 / "Ret" 退赛 / "DSQ" 取消成绩 / "DNS" 未发车 / 其余为原文说明
+      var SERIES = [
+        { id: "tm", name: "做队友的赛季", en: "Teammates", intro: "两人同队效力的全部场次——但从没开过同一台车：Formula E 2016–17 在 MS Amlin Andretti 各开一台赛车，2018 年代托纳则是同一支 JOTA 车队旗下的两台车。" },
+        { id: "fr35", name: "雷诺方程式 3.5", en: "Formula Renault 3.5 · 2012", intro: "两人的交手从这里开始：2012 年弗林斯拿下总冠军，达·科斯塔赛季中途加入 Arden Caterham，从纽博格林站起与他同场——下半赛季达·科斯塔赢了 4 场。" },
+        { id: "fe", name: "Formula E · 做对手", en: "Formula E head-to-head", intro: "同场最多的系列：除 2016–17 队友赛季外，两人在 8 个赛季里以对手身份同场 104 次。达·科斯塔缺席 2016 年柏林站；弗林斯 2022–23 因伤缺席 4 站、2023–24 因 WEC 斯帕站撞期缺席柏林两站。" },
+        { id: "wec", name: "WEC 与勒芒", en: "FIA WEC · Le Mans", intro: "2021–2023 两人同在 LMP2 / Hypercar 赛场（名次为组别名次，勒芒另注全场名次）；2025 年勒芒达·科斯塔不是 WEC 参赛车手，单独列出；2026 年两人同回 Hypercar 组别再交手。" },
+        { id: "imsa", name: "IMSA · 代托纳 24 小时", en: "Daytona 24h", intro: "2018 年那场在上面的队友部分（同队不同车）；2025、2026 两届是对手身份。" },
+        { id: "gt", name: "GT 赛事", en: "Blancpain Sprint Cup · Nürburgring 24h", intro: "2017 年两人在欧洲 GT 赛场也有交集：Blancpain 冲刺杯三站六场，外加一场纽博格林 24 小时。" }
+      ];
+
+      var GROUPS = [
+        // ---------- 队友 ----------
+        { series: "tm", cat: "tm", title: "Formula E 2016–17 · 全 12 站",
+          fTeam: "MS Amlin Andretti · #27", dTeam: "MS Amlin Andretti · #28",
+          note: "同一台 Andretti ATEC-02 赛车的两个车号，两人整季同队。",
+          races: [
+            ["2016-10-09", "第 1 站 · 香港站", "Hong Kong Central Harbourfront", "6", "5"],
+            ["2016-11-12", "第 2 站 · 马拉喀什站", "Circuit International Automobile Moulay El Hassan", "11", "Ret"],
+            ["2017-02-18", "第 3 站 · 布宜诺斯艾利斯站", "Puerto Madero", "14", "11"],
+            ["2017-04-01", "第 4 站 · 墨西哥城站", "Autódromo Hermanos Rodríguez", "11", "Ret"],
+            ["2017-05-13", "第 5 站 · 摩纳哥站", "Circuit de Monaco", "12", "11"],
+            ["2017-05-20", "第 6 站 · 巴黎站", "Paris Street Circuit", "6", "Ret"],
+            ["2017-06-10", "第 7 站 · 柏林站第 1 场", "Tempelhof Airport", "17", "16"],
+            ["2017-06-11", "第 8 站 · 柏林站第 2 场", "Tempelhof Airport", "18", "11"],
+            ["2017-07-15", "第 9 站 · 纽约站第 1 场", "Brooklyn Street Circuit", "9", "12"],
+            ["2017-07-16", "第 10 站 · 纽约站第 2 场", "Brooklyn Street Circuit", "9", "15"],
+            ["2017-07-29", "第 11 站 · 蒙特利尔站第 1 场", "Montreal Street Circuit", "8", "14"],
+            ["2017-07-30", "第 12 站 · 蒙特利尔站第 2 场", "Montreal Street Circuit", "13", "15"]
+          ] },
+        { series: "tm", cat: "tm", title: "IMSA 2018 · 代托纳 24 小时",
+          fTeam: "Jackie Chan DCR JOTA · #37 Oreca 07", dTeam: "Jackie Chan DCR JOTA · #78 Oreca 07",
+          note: "同一支参赛车队、两台车：弗林斯与 Rosenqvist、Stroll、Juncadella 搭档；达·科斯塔与 Brundle、董荷斌、Habsburg 搭档。名次为全场 · 原型车组别。",
+          races: [
+            ["2018-01-27/28", "Rolex 24 at Daytona", "Daytona International Speedway", "15 · 组别 11", "5 · 组别 5"]
+          ] },
+
+        // ---------- FR 3.5 ----------
+        { series: "fr35", cat: "h2h", title: "2012 赛季 · 后半程 12 场",
+          fTeam: "Fortec Motorsports", dTeam: "Arden Caterham",
+          note: "达·科斯塔从第 4 分站纽博格林起接替 Lewis Williamson，前 5 场（阿拉贡、摩纳哥、斯帕）他没跑。",
+          races: [
+            ["2012-06-30", "纽博格林站 · 第 1 场", "Nürburgring", "3", "9"],
+            ["2012-07-01", "纽博格林站 · 第 2 场", "Nürburgring", "5", "11"],
+            ["2012-07-14", "莫斯科站 · 第 1 场", "Moscow Raceway", "1", "7"],
+            ["2012-07-15", "莫斯科站 · 第 2 场", "Moscow Raceway", "17", "15"],
+            ["2012-08-25", "银石站 · 第 1 场", "Silverstone", "2", "5"],
+            ["2012-08-26", "银石站 · 第 2 场", "Silverstone", "9", "2"],
+            ["2012-09-15", "匈格罗宁站 · 第 1 场", "Hungaroring", "1", "4"],
+            ["2012-09-16", "匈格罗宁站 · 第 2 场", "Hungaroring", "5", "1"],
+            ["2012-09-29", "保罗·里卡德站 · 第 1 场", "Circuit Paul Ricard", "7", "1"],
+            ["2012-09-30", "保罗·里卡德站 · 第 2 场", "Circuit Paul Ricard", "9", "2"],
+            ["2012-10-20", "巴塞罗那站 · 第 1 场", "Circuit de Barcelona-Catalunya", "3", "1"],
+            ["2012-10-21", "巴塞罗那站 · 第 2 场", "Circuit de Barcelona-Catalunya", "14", "1", "弗林斯路上第 7，因与 Jules Bianchi 碰撞被罚 25 秒，最终记第 14"]
+          ] },
+
+        // ---------- Formula E 对手 ----------
+        { series: "fe", cat: "h2h", title: "Formula E 2015–16 · 9 场",
+          fTeam: "Amlin Andretti", dTeam: "Team Aguri",
+          note: "达·科斯塔缺席柏林站，那站不算同场。",
+          races: [
+            ["2015-10-24", "北京站", "", "10", "Ret"],
+            ["2015-11-07", "布城站", "", "3", "6"],
+            ["2015-12-19", "埃斯特角站", "", "10", "6"],
+            ["2016-02-06", "布宜诺斯艾利斯站", "", "8", "Ret"],
+            ["2016-03-12", "墨西哥城站", "", "5", "Ret"],
+            ["2016-04-02", "长滩站", "", "15", "Ret"],
+            ["2016-04-23", "巴黎站", "", "7", "8"],
+            ["2016-07-02", "伦敦站第 1 场", "", "Ret", "6"],
+            ["2016-07-03", "伦敦站第 2 场", "", "Ret", "11"]
+          ] },
+        { series: "fe", cat: "h2h", title: "Formula E 2018–19 · 13 场",
+          fTeam: "Envision Virgin Racing（奥迪）", dTeam: "BMW i Andretti Motorsport",
+          races: [
+            ["2018-12-15", "利雅得站", "", "12", "1"],
+            ["2019-01-12", "马拉喀什站", "", "2", "Ret"],
+            ["2019-01-26", "圣地亚哥站", "", "5", "Ret"],
+            ["2019-02-16", "墨西哥城站", "", "11", "2"],
+            ["2019-03-10", "香港站", "", "3", "10"],
+            ["2019-03-23", "三亚站", "", "14", "3"],
+            ["2019-04-13", "罗马站", "", "4", "9"],
+            ["2019-04-27", "巴黎站", "", "1", "7"],
+            ["2019-05-11", "摩纳哥站", "", "17", "DSQ", "弗林斯未完赛，但跑满 90% 以上距离，记第 17"],
+            ["2019-05-25", "柏林站", "", "13", "4"],
+            ["2019-06-22", "伯尔尼站（瑞士）", "", "Ret", "12"],
+            ["2019-07-13", "纽约站第 1 场", "", "Ret", "3"],
+            ["2019-07-14", "纽约站第 2 场", "", "1", "9"]
+          ] },
+        { series: "fe", cat: "h2h", title: "Formula E 2019–20 · 10 场 + 1 场未发车",
+          fTeam: "Envision Virgin Racing", dTeam: "DS Techeetah",
+          note: "达·科斯塔这一季拿下总冠军，其中柏林六连赛的前两场连胜。",
+          races: [
+            ["2019-11-22", "利雅得站第 1 场", "", "5", "14"],
+            ["2019-11-23", "利雅得站第 2 场", "", "Ret", "10"],
+            ["2020-01-18", "圣地亚哥站", "", "15", "2"],
+            ["2020-02-15", "墨西哥城站", "", "DSQ", "2"],
+            ["2020-02-29", "马拉喀什站", "", "12", "1"],
+            ["2020-08-05", "柏林站第 1 场", "", "Ret", "1"],
+            ["2020-08-06", "柏林站第 2 场", "", "4", "1"],
+            ["2020-08-08", "柏林站第 3 场", "", "2", "4"],
+            ["2020-08-09", "柏林站第 4 场", "", "DNS", "2", "弗林斯报名但未发车，不计入 161 场"],
+            ["2020-08-12", "柏林站第 5 场", "", "2", "Ret"],
+            ["2020-08-13", "柏林站第 6 场", "", "Ret", "9"]
+          ] },
+        { series: "fe", cat: "h2h", title: "Formula E 2020–21 · 15 场",
+          fTeam: "Envision Virgin Racing", dTeam: "DS Techeetah",
+          note: "摩纳哥站两人包揽冠亚军——达·科斯塔第 1、弗林斯第 2。",
+          races: [
+            ["2021-02-26", "利雅得站第 1 场", "", "17", "11"],
+            ["2021-02-27", "利雅得站第 2 场", "", "2", "3"],
+            ["2021-04-10", "罗马站第 1 场", "", "4", "Ret"],
+            ["2021-04-11", "罗马站第 2 场", "", "18", "7"],
+            ["2021-04-24", "瓦伦西亚站第 1 场", "", "6", "DSQ"],
+            ["2021-04-25", "瓦伦西亚站第 2 场", "", "19", "22"],
+            ["2021-05-08", "摩纳哥站", "", "2", "1"],
+            ["2021-06-19", "普埃布拉站第 1 场", "", "16", "6"],
+            ["2021-06-20", "普埃布拉站第 2 场", "", "11", "Ret"],
+            ["2021-07-10", "纽约站第 1 场", "", "5", "12"],
+            ["2021-07-11", "纽约站第 2 场", "", "8", "3"],
+            ["2021-07-24", "伦敦站第 1 场", "", "13", "8"],
+            ["2021-07-25", "伦敦站第 2 场", "", "4", "Ret"],
+            ["2021-08-14", "柏林站第 1 场", "", "15", "7"],
+            ["2021-08-15", "柏林站第 2 场", "", "12", "Ret"]
+          ] },
+        { series: "fe", cat: "h2h", title: "Formula E 2021–22 · 16 场",
+          fTeam: "Envision Racing", dTeam: "DS Techeetah",
+          races: [
+            ["2022-01-28", "利雅得站第 1 场", "", "16", "Ret"],
+            ["2022-01-29", "利雅得站第 2 场", "", "2", "12"],
+            ["2022-02-12", "墨西哥城站", "", "7", "4"],
+            ["2022-04-09", "罗马站第 1 场", "", "2", "6"],
+            ["2022-04-10", "罗马站第 2 场", "", "3", "13"],
+            ["2022-04-30", "摩纳哥站", "", "4", "5"],
+            ["2022-05-14", "柏林站第 1 场", "", "12", "8"],
+            ["2022-05-15", "柏林站第 2 场", "", "5", "6"],
+            ["2022-06-04", "雅加达站", "", "17", "4"],
+            ["2022-07-02", "马拉喀什站", "", "18", "2"],
+            ["2022-07-16", "纽约站第 1 场", "", "3", "Ret"],
+            ["2022-07-17", "纽约站第 2 场", "", "6", "1"],
+            ["2022-07-30", "伦敦站第 1 场", "", "16", "7"],
+            ["2022-07-31", "伦敦站第 2 场", "", "7", "5"],
+            ["2022-08-13", "首尔站第 1 场", "", "8", "9"],
+            ["2022-08-14", "首尔站第 2 场", "", "4", "10"]
+          ] },
+        { series: "fe", cat: "h2h", title: "Formula E 2022–23 · 12 场",
+          fTeam: "ABT CUPRA（Mahindra）", dTeam: "TAG Heuer Porsche",
+          note: "弗林斯因伤缺席利雅得两站、海得拉巴站和开普敦站。",
+          races: [
+            ["2023-01-14", "墨西哥城站", "", "Ret", "7"],
+            ["2023-03-25", "圣保罗站", "", "14", "4"],
+            ["2023-04-22", "柏林站第 1 场", "", "14", "Ret"],
+            ["2023-04-23", "柏林站第 2 场", "", "17", "5"],
+            ["2023-05-06", "摩纳哥站", "", "13", "15"],
+            ["2023-06-03", "雅加达站第 1 场", "", "9", "8"],
+            ["2023-06-04", "雅加达站第 2 场", "", "13", "7"],
+            ["2023-06-24", "波特兰站", "", "10", "3"],
+            ["2023-07-15", "罗马站第 1 场", "", "Ret", "Ret"],
+            ["2023-07-16", "罗马站第 2 场", "", "Ret", "12"],
+            ["2023-07-29", "伦敦站第 1 场", "", "Ret", "16"],
+            ["2023-07-30", "伦敦站第 2 场", "", "17", "16"]
+          ] },
+        { series: "fe", cat: "h2h", title: "Formula E 2023–24 · 14 场",
+          fTeam: "Envision Racing（捷豹）", dTeam: "TAG Heuer Porsche",
+          note: "弗林斯因 WEC 斯帕站撞期缺席柏林两站。波特兰两场两人连续包揽冠亚军（达·科斯塔第 1、弗林斯第 2）。",
+          races: [
+            ["2024-01-13", "墨西哥城站", "", "Ret", "Ret"],
+            ["2024-01-26", "利雅得站第 1 场", "", "10", "16"],
+            ["2024-01-27", "利雅得站第 2 场", "", "2", "14"],
+            ["2024-03-16", "圣保罗站", "", "18", "6"],
+            ["2024-03-30", "东京站", "", "9", "4"],
+            ["2024-04-13", "米萨诺站第 1 场", "", "17", "DSQ"],
+            ["2024-04-14", "米萨诺站第 2 场", "", "Ret", "17"],
+            ["2024-04-27", "摩纳哥站", "", "17", "7"],
+            ["2024-05-25", "上海站第 1 场", "", "12", "18"],
+            ["2024-05-26", "上海站第 2 场", "", "9", "1"],
+            ["2024-06-29", "波特兰站第 1 场", "", "2", "1"],
+            ["2024-06-30", "波特兰站第 2 场", "", "2", "1"],
+            ["2024-07-20", "伦敦站第 1 场", "", "Ret", "Ret"],
+            ["2024-07-21", "伦敦站第 2 场", "", "7", "13"]
+          ] },
+        { series: "fe", cat: "h2h", title: "Formula E 2024–25 · 15 场 + 1 场未发车",
+          fTeam: "Envision Racing", dTeam: "TAG Heuer Porsche",
+          note: "弗林斯在 Formula E 的最后一个赛季。",
+          races: [
+            ["2024-12-07", "圣保罗站", "", "DNS", "2", "弗林斯报名但未发车，不计入 161 场"],
+            ["2025-01-11", "墨西哥城站", "", "11", "2"],
+            ["2025-02-14", "吉达站第 1 场", "", "13", "9"],
+            ["2025-02-15", "吉达站第 2 场", "", "14", "Ret"],
+            ["2025-04-12", "迈阿密站", "", "8", "3"],
+            ["2025-05-03", "摩纳哥站第 1 场", "", "8", "Ret"],
+            ["2025-05-04", "摩纳哥站第 2 场", "", "11", "4"],
+            ["2025-05-17", "东京站第 1 场", "", "9", "7"],
+            ["2025-05-18", "东京站第 2 场", "", "16", "Ret"],
+            ["2025-05-31", "上海站第 1 场", "", "10", "13"],
+            ["2025-06-01", "上海站第 2 场", "", "8", "3"],
+            ["2025-06-21", "雅加达站", "", "9", "5"],
+            ["2025-07-12", "柏林站第 1 场", "", "13", "10"],
+            ["2025-07-13", "柏林站第 2 场", "", "Ret", "8"],
+            ["2025-07-26", "伦敦站第 1 场", "", "7", "14"],
+            ["2025-07-27", "伦敦站第 2 场", "", "13", "6"]
+          ] },
+
+        // ---------- WEC ----------
+        { series: "wec", cat: "h2h", title: "WEC 2021 · 6 站（LMP2）",
+          fTeam: "Team WRT · #31 Oreca 07", dTeam: "Jota Sport · #38 Oreca 07",
+          note: "名次为组别名次；勒芒站弗林斯组别夺冠。",
+          races: [
+            ["2021-05-01", "斯帕 6 小时", "Spa-Francorchamps", "10", "2"],
+            ["2021-06-13", "波尔蒂芒 8 小时", "Algarve", "4", "1"],
+            ["2021-07-18", "蒙扎 6 小时", "Monza", "2", "Ret"],
+            ["2021-08-21/22", "勒芒 24 小时 ★", "Circuit de la Sarthe", "1 · 全场 6", "4 · 全场 13"],
+            ["2021-10-30", "巴林 6 小时", "Bahrain", "1", "3"],
+            ["2021-11-06", "巴林 8 小时", "Bahrain", "1", "2"]
+          ] },
+        { series: "wec", cat: "h2h", title: "WEC 2022 · 6 站（LMP2）",
+          fTeam: "Team WRT · #31 Oreca 07", dTeam: "Jota Sport · #38 Oreca 07",
+          note: "名次为组别名次；这一年轮到达·科斯塔在勒芒组别夺冠。",
+          races: [
+            ["2022-03-18", "赛百灵 1000 英里", "Sebring", "2", "6"],
+            ["2022-05-07", "斯帕 6 小时", "Spa-Francorchamps", "1", "3"],
+            ["2022-06-11/12", "勒芒 24 小时 ★", "Circuit de la Sarthe", "Ret", "1 · 全场 5"],
+            ["2022-07-10", "蒙扎 6 小时", "Monza", "12", "2"],
+            ["2022-09-11", "富士 6 小时", "Fuji", "1", "2"],
+            ["2022-11-12", "巴林 8 小时", "Bahrain", "1", "3"]
+          ] },
+        { series: "wec", cat: "h2h", title: "WEC 2023 · 5 站",
+          fTeam: "Team WRT · #31 Oreca 07（LMP2）", dTeam: "Hertz Team Jota · #38 Porsche 963（Hypercar）",
+          note: "达·科斯塔缺席赛百灵与波尔蒂芒（Jota 的 Hypercar 项目从斯帕站才开始）。名次为各自组别名次，两人这一年不在同一组别。",
+          races: [
+            ["2023-04-29", "斯帕 6 小时", "Spa-Francorchamps", "6", "6"],
+            ["2023-06-10/11", "勒芒 24 小时 ★", "Circuit de la Sarthe", "4 · 全场 13", "10 · 全场 40"],
+            ["2023-07-09", "蒙扎 6 小时", "Monza", "Ret", "9"],
+            ["2023-09-10", "富士 6 小时", "Fuji", "3", "6"],
+            ["2023-11-04", "巴林 8 小时", "Bahrain", "2", "4"]
+          ] },
+        { series: "wec", cat: "h2h", title: "WEC 2026 · 5 站（Hypercar）",
+          fTeam: "BMW M Team WRT · #20 BMW M Hybrid V8", dTeam: "Alpine Endurance Team · #35 Alpine A424",
+          note: "达·科斯塔这一季只跑 8 站中的 5 站。名次为组别名次，勒芒另注全场名次——两人在勒芒全场第 2 与第 6。",
+          races: [
+            ["2026-04-19", "伊莫拉 6 小时", "Imola", "5", "4"],
+            ["2026-05-09", "斯帕 6 小时", "Spa-Francorchamps", "1", "12"],
+            ["2026-06-13/14", "勒芒 24 小时 ★", "Circuit de la Sarthe", "2 · 全场 2", "6 · 全场 6"],
+            ["2026-07-12", "圣保罗 6 小时", "São Paulo", "8", "10"],
+            ["2026-09-06", "孤星勒芒 · COTA", "Circuit of the Americas", "12", "3"]
+          ] },
+        { series: "wec", cat: "h2h", title: "勒芒 24 小时 2025 · 独立站",
+          fTeam: "BMW M Team WRT · #20 BMW M Hybrid V8", dTeam: "AF Corse · #183 Oreca 07（LMP2）",
+          note: "这一年达·科斯塔不是 WEC 参赛车手，所以这场勒芒不算 WEC 同场、单独列出。名次为 #50 法拉利被取消成绩后的调整版成绩（原为弗林斯全场 18、达·科斯塔全场 27）。弗林斯与 Rast、van der Linde 搭档；达·科斯塔与 Perrodo、Vaxivière 搭档。",
+          races: [
+            ["2025-06-14/15", "勒芒 24 小时", "Circuit de la Sarthe", "全场 17 · Hypercar 17", "全场 26 · LMP2 9（Pro-Am 4）"]
+          ] },
+
+        // ---------- IMSA ----------
+        { series: "imsa", cat: "h2h", title: "代托纳 24 小时 · 2025 与 2026",
+          fTeam: "BMW（2025 RLL #25 / 2026 WRT #24）", dTeam: "Inter Europol Competition · #43 Oreca 07（LMP2）",
+          note: "弗林斯 2025 与 Wittmann、van der Linde、Rast 搭档，2026 与 Rast、van der Linde、Vanthoor 搭档；达·科斯塔两年都与 Dillmann、Garg 搭档（2025 另有 Field，2026 另有 Clarke）。",
+          races: [
+            ["2025-01-25/26", "Rolex 24 at Daytona 2025", "Daytona International Speedway", "全场 7 · GTP 7", "LMP2 10 · 未完赛（430 圈）"],
+            ["2026-01-24/25", "Rolex 24 at Daytona 2026", "Daytona International Speedway", "全场 3 · GTP 3", "全场 11 · LMP2 2"]
+          ] },
+
+        // ---------- GT ----------
+        { series: "gt", cat: "h2h", title: "Blancpain GT 冲刺杯 2017 · 3 站 6 场",
+          fTeam: "Team WRT · #17 Audi R8 LMS（与 Stuart Leonard 搭档）", dTeam: "Rowe Racing · #99 BMW M6 GT3（Brands Hatch、Zolder 与 Philipp Eng 搭档；纽博格林与 Jens Klingmann 搭档）",
+          note: "每站含排位赛（QR）与正赛（MR）两场，名次为全场名次。达·科斯塔没跑 Misano 与匈格罗宁站、弗林斯没跑 Misano，那几站不算同场。",
+          races: [
+            ["2017-05-07", "Brands Hatch · 排位赛 QR", "Brands Hatch", "7", "5"],
+            ["2017-05-07", "Brands Hatch · 正赛 MR", "Brands Hatch", "2", "Ret"],
+            ["2017-06-04", "Zolder · 排位赛 QR", "Zolder", "1", "14"],
+            ["2017-06-04", "Zolder · 正赛 MR", "Zolder", "3", "Ret"],
+            ["2017-09-17", "纽博格林 · 排位赛 QR", "Nürburgring", "6", "7"],
+            ["2017-09-17", "纽博格林 · 正赛 MR", "Nürburgring", "1", "11"]
+          ] },
+        { series: "gt", cat: "h2h", title: "纽博格林 24 小时 2017",
+          fTeam: "Audi Sport Team WRT · #9 Audi R8 LMS", dTeam: "BMW Team Schnitzer · #43 BMW M6 GT3",
+          note: "弗林斯与 Fässler、Müller、Rast 搭档；达·科斯塔与 Farfus、Lynn、Scheider 搭档，赛车在完赛前约 5 小时因事故退赛。组别为 SP9。",
+          races: [
+            ["2017-05-27/28", "24h Nürburgring", "Nordschleife", "全场 3", "Ret"]
+          ] }
+      ];
+    </script>
+    <script>
+      (function () {
+        var listEl = document.getElementById("list");
+        var countEl = document.getElementById("fcount");
+        var emptyEl = document.getElementById("emptyNote");
+        var state = { cat: "all", series: "all", podiumOnly: false };
+
+        function esc(s) {
+          return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        }
+        function leadNum(v) {
+          var m = /^(\d+)/.exec(v);
+          return m ? parseInt(m[1], 10) : null;
+        }
+        function isDNS(r) { return r[3] === "DNS" || r[4] === "DNS"; }
+        function isSharedPodium(r) {
+          var a = leadNum(r[3]), b = leadNum(r[4]);
+          return a !== null && b !== null && a <= 3 && b <= 3 && !isDNS(r);
+        }
+        function posCell(v, other) {
+          var n = leadNum(v);
+          var cls = "pos", inner;
+          if (v === "Ret") { cls += " bad"; inner = "退赛"; }
+          else if (v === "DSQ") { cls += " bad"; inner = "取消成绩"; }
+          else if (v === "DNS") { cls += " bad"; inner = "未发车"; }
+          else if (n !== null && /^\d+$/.test(v)) {
+            if (n === 1) cls += " win";
+            inner = '<span class="pnum">' + n + '</span><span class="plbl">名</span>';
+          } else {
+            inner = esc(v);
+          }
+          return '<td class="' + cls + '">' + inner + "</td>";
+        }
+        function fmtDate(d) {
+          var parts = d.split("/");
+          return parts.map(function (p) {
+            var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(p);
+            if (!m) return p;
+            return m[1] + "-" + m[2] + "-" + m[3];
+          }).join(" / ");
+        }
+
+        // Build series sections once
+        var sectionEls = {};
+        SERIES.forEach(function (s) {
+          var sec = document.createElement("section");
+          sec.className = "series";
+          sec.id = "series-" + s.id;
+          var starts = 0;
+          GROUPS.forEach(function (g) {
+            if (g.series !== s.id) return;
+            g.races.forEach(function (r) { if (!isDNS(r)) starts++; });
+          });
+          sec.innerHTML =
+            '<div class="series-head"><h2>' + esc(s.name) + '</h2><span class="en">' + esc(s.en) +
+            '</span><span class="cnt">' + starts + " 场发车</span></div>" +
+            (s.intro ? '<p class="series-intro">' + esc(s.intro) + "</p>" : "");
+          listEl.appendChild(sec);
+          sectionEls[s.id] = sec;
+        });
+
+        var groupEls = [];
+        GROUPS.forEach(function (g) {
+          var div = document.createElement("div");
+          div.className = "group";
+          var starts = g.races.filter(function (r) { return !isDNS(r); }).length;
+          var html =
+            '<div class="group-head"><h3>' + esc(g.title) + "</h3>" +
+            (g.cat === "tm" ? '<span class="badge tm">队友</span>' : '<span class="badge h2h">对手</span>') +
+            '<span class="gcount">' + starts + " 场</span></div>" +
+            '<p class="teams"><span><b class="tf">弗林斯</b> ' + esc(g.fTeam) + '</span><span><b class="td">达·科斯塔</b> ' + esc(g.dTeam) + "</span></p>" +
+            (g.note ? '<p class="gnote">' + esc(g.note) + "</p>" : "") +
+            '<table class="races"><thead><tr><th>日期</th><th>比赛</th><th class="tf">弗林斯</th><th class="td">达·科斯塔</th></tr></thead><tbody>';
+          g.races.forEach(function (r) {
+            var pod = isSharedPodium(r);
+            html += '<tr data-podium="' + (pod ? "1" : "0") + '"' + (isDNS(r) ? ' class="dns"' : (pod ? ' class="shared-podium"' : "")) + ">" +
+              '<td class="date">' + esc(fmtDate(r[0])) + "</td>" +
+              '<td class="ev">' + esc(r[1]) + (pod ? '<span class="podmark">同登领奖台</span>' : "") +
+              (r[2] ? '<span class="circ">' + esc(r[2]) + "</span>" : "") +
+              (r[5] ? '<span class="rnote">' + esc(r[5]) + "</span>" : "") + "</td>" +
+              posCell(r[3], r[4]) + posCell(r[4], r[3]) + "</tr>";
+          });
+          html += "</tbody></table>";
+          div.innerHTML = html;
+          sectionEls[g.series].appendChild(div);
+          groupEls.push({ el: div, group: g });
+        });
+
+        // Series filter chips
+        var chipsEl = document.getElementById("seriesChips");
+        var chipDefs = [{ id: "all", label: "全部系列" }].concat(SERIES.map(function (s) {
+          return { id: s.id, label: s.name };
+        }));
+        var chipBtns = [];
+        chipDefs.forEach(function (c) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "chip";
+          b.textContent = c.label;
+          b.setAttribute("aria-pressed", c.id === "all" ? "true" : "false");
+          b.addEventListener("click", function () {
+            state.series = c.id;
+            chipBtns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+            apply();
+          });
+          chipsEl.appendChild(b);
+          chipBtns.push(b);
+        });
+
+        document.getElementById("catSeg").addEventListener("click", function (e) {
+          var b = e.target.closest("button[data-cat]");
+          if (!b) return;
+          state.cat = b.getAttribute("data-cat");
+          this.querySelectorAll("button").forEach(function (x) {
+            x.setAttribute("aria-pressed", x === b ? "true" : "false");
+          });
+          apply();
+        });
+
+        var podBtn = document.getElementById("podiumToggle");
+        podBtn.addEventListener("click", function () {
+          state.podiumOnly = !state.podiumOnly;
+          podBtn.setAttribute("aria-pressed", state.podiumOnly ? "true" : "false");
+          apply();
+        });
+
+        function apply() {
+          var visibleStarts = 0, anyVisible = false;
+          groupEls.forEach(function (item) {
+            var g = item.group;
+            var catOk = state.cat === "all" || g.cat === state.cat;
+            var serOk = state.series === "all" || g.series === state.series;
+            var rows = item.el.querySelectorAll("tbody tr");
+            var groupVisible = false;
+            rows.forEach(function (tr, i) {
+              var r = g.races[i];
+              var rowOk = catOk && serOk && (!state.podiumOnly || tr.getAttribute("data-podium") === "1");
+              tr.style.display = rowOk ? "" : "none";
+              if (rowOk) {
+                groupVisible = true;
+                if (!isDNS(r)) visibleStarts++;
+              }
+            });
+            item.el.style.display = groupVisible ? "" : "none";
+            if (groupVisible) anyVisible = true;
+          });
+          SERIES.forEach(function (s) {
+            var sec = sectionEls[s.id];
+            var any = false;
+            groupEls.forEach(function (item) {
+              if (item.group.series === s.id && item.el.style.display !== "none") any = true;
+            });
+            sec.style.display = any ? "" : "none";
+          });
+          countEl.textContent = "当前显示 " + visibleStarts + " 场发车";
+          emptyEl.classList.toggle("show", !anyVisible);
+        }
+        apply();
+      })();
+    </script>
+  </body>
+</html>
