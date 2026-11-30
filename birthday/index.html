@@ -26,10 +26,10 @@
   header img { height:18px; vertical-align:-3px; margin-right:6px; image-rendering:pixelated; }
   header small { display:block; font-size:10px; letter-spacing:4px; color:#ffd9ec; opacity:.85; margin-top:3px; font-weight:700; }
   /* ---- Age panel (top) ---- */
-  .panel { position:absolute; top:66px; left:50%; transform:translateX(-50%); width:min(86vw,340px); z-index:7; display:flex; flex-direction:column; align-items:center; gap:10px; }
+  .panel { position:absolute; top:66px; left:50%; transform:translateX(-50%); width:min(86vw,340px); z-index:7; display:flex; flex-direction:column; align-items:center; gap:8px; }
   /* Age on its own full-width row first, name below it, narrower and
      smaller — the stacked panel (2026-11-30, the hosted 15:34 fix). */
-  .fields-row { display:flex; flex-direction:column; align-items:center; gap:10px; width:100%; }
+  .fields-row { display:flex; flex-direction:column; align-items:center; gap:8px; width:100%; }
   .age-field.name-field { width:84%; flex:0 0 auto; height:40px; min-width:0; padding:0 20px; }
   .age-field.name-field input { font-size:15px; text-align:left; letter-spacing:0; }
   .age-field.name-field input::placeholder { font-size:15px; }
@@ -48,7 +48,7 @@
   .img-btn:disabled { opacity:.4; pointer-events:none; }
   .age-note { color:#fff; font-family:"Courier New",ui-monospace,monospace; font-size:11px; letter-spacing:1px; opacity:.85; text-shadow:2px 2px 0 rgba(0,0,0,.6); text-align:center; }
   /* ---- Cake (its own layer, independent of background / table / candles) ---- */
-  .cake-wrap { position:absolute; left:50%; bottom:11%; transform:translateX(-50%); width:min(74vw,296px); aspect-ratio:800/694; z-index:3;
+  .cake-wrap { position:absolute; left:50%; bottom:11%; transform:translateX(-50%); width:min(60vw,224px); aspect-ratio:800/694; z-index:3;
     opacity:0; transition:opacity .9s ease; }
   /* Cake bottom (11% from stage bottom) sits on the pink table's front
      rim, at ~89% of the background image height (the table surface
@@ -98,13 +98,13 @@
   /* Personalised lines under the card image: the entered name (when given),
      a short line, and the wish / after-blow-out line. Pixel-friendly mono. */
   .card-text { padding:2px 8px 6px; text-align:center; font-family:"Courier New",ui-monospace,monospace; color:#8a6bb8; }
-  .card-text .name-line { font-size:15px; font-weight:700; overflow-wrap:anywhere; }
-  .card-text .sub-line { font-size:12px; font-weight:700; margin-top:2px; }
-  .card-text .wish-line { font-size:11px; margin-top:4px; line-height:1.45; color:#a583cc; }
+  .card-text .name-line { font-size:14px; font-weight:700; overflow-wrap:anywhere; }
+  .card-text .sub-line { font-size:11px; font-weight:700; margin-top:2px; }
+  .card-text .wish-line { font-size:10px; margin-top:3px; line-height:1.35; color:#a583cc; }
   /* The card is pushed 56px below its 30% anchor so its top (and the
      bow, which sticks up above the card) clears the "1 - 99" note line
      under the panel with room to spare — ann flagged them touching. */
-  #blessing { top:calc(30% + 56px); }
+  #blessing { top:max(314px, calc(30% + 56px)); }
   #hint { top:29%; width:min(56vw,200px); }
   /* ---- Actions (bottom, on the table front) ---- */
   .actions { position:absolute; left:16px; right:16px; bottom:max(14px, env(safe-area-inset-bottom)); z-index:7; display:flex; flex-direction:column; gap:9px; align-items:center; }
@@ -128,8 +128,9 @@
     font-size:12px; padding:8px 14px; border-radius:6px; opacity:0; transition:opacity .3s ease; pointer-events:none; white-space:nowrap; }
   .toast.show { opacity:1; }
   @media (max-height:640px) {
-    .cake-wrap { width:min(66vw,254px); bottom:8%; }
+    .cake-wrap { width:min(56vw,200px); bottom:8%; }
     .panel { top:56px; }
+    #blessing { top:max(292px, calc(30% + 56px)); }
   }
 </style>
 </head>
